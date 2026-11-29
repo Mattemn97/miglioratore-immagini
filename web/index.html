@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <script src="mf-log.js" data-app="miglioratore-immagini"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Miglioratore immagini · Matteo Filippini</title>
+  <meta name="description" content="Ottimizza in massa le tue foto direttamente nel browser: bilanciamento del bianco, luminosità, contrasto, saturazione e bianco e nero. Nessun upload.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='80' text-anchor='middle'>📸</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="mf-theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="mf-theme.js"></script>
+</head>
+<body>
+  <header class="mf-topbar">
+    <a class="mf-home" href="https://mattemn97.github.io/" title="Torna al sito di Matteo Filippini"><span class="mf-mark">MF</span><span class="mf-home-name">Matteo Filippini</span></a>
+    <span class="mf-sep">/</span>
+    <h1 class="mf-app-title">Miglioratore immagini</h1>
+    <div class="mf-topbar-actions">
+      <a class="mf-btn mf-btn-sm back-link" href="https://mattemn97.github.io/#progetti">← Tutti i progetti</a>
+      <a class="mf-icon-btn" href="https://mattemn97.github.io/miglioratore-audio/" title="Miglioratore audio" aria-label="Miglioratore audio"><i class="fa-solid fa-wave-square"></i></a>
+      <a class="mf-icon-btn" href="https://github.com/Mattemn97/miglioratore-immagini" target="_blank" rel="noopener" aria-label="Codice su GitHub"><i class="fa-brands fa-github"></i></a>
+      <button class="mf-icon-btn" id="mfTheme" type="button" aria-label="Cambia tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+  </header>
+
+  <main class="mf-main">
+    <section class="mf-hero">
+      <p class="mf-eyebrow">// foto migliori, in blocco</p>
+      <h1>Miglioratore immagini</h1>
+      <p>Correggi automaticamente bilanciamento del bianco, luminosità, contrasto e saturazione di tante foto insieme, o convertile in bianco e nero. Tutto avviene nel tuo browser: le immagini non vengono caricate da nessuna parte.</p>
+    </section>
+
+    <div class="layout">
+      <section class="mf-card">
+        <div class="mf-card-head"><h2><span class="mf-step">1</span> Scegli le foto</h2></div>
+        <label id="dropZone" class="drop" for="fileInput">
+          <i class="fa-solid fa-images"></i>
+          <span><strong>Trascina qui le immagini</strong> oppure clicca per sceglierle</span>
+          <span class="small muted">JPG, PNG, WebP, BMP · più file insieme</span>
+        </label>
+        <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+
+        <div class="mf-card-head top"><h2><span class="mf-step">2</span> Correzioni</h2></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="optWb" checked> <span>Bilanciamento del bianco <small class="muted">corregge le dominanti di colore</small></span></label>
+          <label class="opt"><input type="checkbox" id="optBr" checked> <span>Luminosità automatica <small class="muted">porta la media verso 128 (×0,8–1,5)</small></span></label>
+          <label class="opt"><input type="checkbox" id="optCt" checked> <span>Contrasto automatico <small class="muted">estende la gamma dinamica (×0,8–2)</small></span></label>
+          <label class="opt"><input type="checkbox" id="optSat" checked> <span>Saturazione automatica <small class="muted">ravviva i colori spenti (×1–2)</small></span></label>
+          <label class="opt"><input type="checkbox" id="optBw"> <span>Bianco e nero <small class="muted">conversione monocromatica finale</small></span></label>
+        </div>
+        <div id="bwRow" class="hidden">
+          <label class="mf-label" for="bwMode">Profilo bianco e nero</label>
+          <select id="bwMode" class="mf-input">
+            <option value="1">Naturale (ritratti)</option>
+            <option value="2">Forte (architettura, paesaggi)</option>
+            <option value="3">Bilanciato (percentili 10–90)</option>
+          </select>
+        </div>
+
+        <label class="mf-label top" for="outFormat">Formato di uscita</label>
+        <select id="outFormat" class="mf-input">
+          <option value="auto">Come l'originale (JPG resta JPG, il resto PNG)</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+        <div id="qualityRow">
+          <label class="mf-label" for="quality">Qualità JPG/WebP: <span id="qualityVal" class="mono">92</span></label>
+          <input id="quality" type="range" min="50" max="100" value="92">
+        </div>
+
+        <button id="btnRun" class="mf-btn mf-btn-primary mf-btn-block top" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> Migliora le immagini</button>
+        <div class="row-2 top">
+          <button id="btnZip" class="mf-btn" disabled><i class="fa-solid fa-file-zipper"></i> Scarica ZIP</button>
+          <button id="btnClear" class="mf-btn"><i class="fa-solid fa-trash-can"></i> Svuota</button>
+        </div>
+        <div class="progress top" aria-hidden="true"><div id="progressBar"></div></div>
+        <p class="small muted top">Stato: <span id="status">-</span></p>
+      </section>
+
+      <section class="mf-card">
+        <div class="mf-card-head"><h2><span class="mf-step">3</span> Anteprima prima / dopo</h2></div>
+        <p id="previewEmpty" class="muted">Aggiungi delle foto per vedere l'anteprima.</p>
+        <div id="compare" class="compare hidden" style="--pos:50%">
+          <img id="imgAfter" alt="Dopo">
+          <img id="imgBefore" class="before" alt="Prima">
+          <div class="divider"></div>
+          <span class="tag tag-l">Prima</span><span class="tag tag-r">Dopo</span>
+          <input id="slider" type="range" min="0" max="100" value="50" aria-label="Confronto prima/dopo">
+        </div>
+        <p id="previewName" class="small muted mono top"></p>
+
+        <h3 class="top">File <span class="mf-pill mono" id="count">0</span></h3>
+        <p id="emptyHint" class="small muted">Nessun file selezionato.</p>
+        <ul id="fileList" class="files"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mf-footer">Tutto avviene nel tuo browser, nessun upload · parte della suite con <a href="https://mattemn97.github.io/miglioratore-audio/">Miglioratore audio</a> · <a href="https://mattemn97.github.io/">mattemn97.github.io</a></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
