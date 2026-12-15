@@ -15,7 +15,7 @@ Che tu stia preparando un dataset per il Machine Learning o debba normalizzare l
 
 ## 🌐 Versione web
 
-Prova subito il tool senza installare nulla: **[mattemn97.github.io/miglioratore-immagini](https://mattemn97.github.io/miglioratore-immagini/)**.
+Prova subito il tool senza installare nulla: **[matteo-filippini.it/miglioratore-immagini](https://www.matteo-filippini.it/miglioratore-immagini/)**.
 La versione web (cartella `web/`) applica la stessa pipeline (bilanciamento del bianco, luminosità, contrasto, saturazione, profili B/N) interamente nel browser: le foto non vengono caricate su nessun server. Permette di elaborare più file, confrontare prima/dopo e scaricare i risultati singolarmente o in un unico ZIP.
 
 ---
